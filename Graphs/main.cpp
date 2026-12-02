@@ -1,6 +1,7 @@
 #include <iostream>
 #include "graph.h"
 
+// just to see if creating the graphs work as intended
 void printNeighbors(Graph& g, int v)
 {
     std::cout << "neighbors(" << v << "): ";
