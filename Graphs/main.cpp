@@ -9,25 +9,42 @@ void printNeighbors(Graph& g, int v)
     std::cout << '\n';
 }
 
-// ex. UNDIRECTED
-// (0) --3-- (1)
-//  |       /
-//  2     5
-//  |   /
-// (2)
+// prints the result, showing vertex numbers as letters: 0 = A, 1 = B, ...
+void printPath(Graph& g, int src, int des)
+{
+    BeelineTo result = g.shortestPath(src, des);
+
+    if (result.path.empty()) {
+        std::cout << "No path exists\n";
+        return;
+    }
+
+    std::cout << "Path: ";
+    for (std::size_t i = 0; i < result.path.size(); i++) {
+        std::cout << char('A' + result.path[i]);
+        if (i + 1 < result.path.size()) std::cout << " -> ";
+    }
+    std::cout << "\nTotal distance: " << result.cost << '\n';
+}
 
 int main()
 {
     Graph g(Graph::Type::UNDIRECTED);
-    for (int i = 0; i < 3; i++)
-        g.addVertex(); // 0 1 2
+    for (int i = 0; i < 7; i++)
+        g.addVertex();
 
-    g.addEdge(0, 1, 3, "A");
-    g.addEdge(0, 2, 2, "B");
-    g.addEdge(1, 2, 5, "C");
+    // refer to test_cases.png as provided on Canvas
+    g.addEdge(0, 1, 4,  "A-B");
+    g.addEdge(0, 2, 2,  "A-C");
+    g.addEdge(1, 2, 1,  "B-C");
+    g.addEdge(1, 3, 5,  "B-D");
+    g.addEdge(2, 3, 8,  "C-D");
+    g.addEdge(2, 4, 10, "C-E");
+    g.addEdge(3, 4, 2,  "D-E");
+    g.addEdge(3, 5, 6,  "D-F");
+    g.addEdge(4, 5, 2,  "E-F");
 
-    for (int v = 0; v < 3; v++)
-        printNeighbors(g, v);
+    printPath(g, 0, 5);
 
     return 0;
 }

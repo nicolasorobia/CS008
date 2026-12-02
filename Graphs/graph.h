@@ -18,6 +18,12 @@
 //  |   /
 // (2)
 
+struct BeelineTo
+{
+    std::vector<int> path; // empty if no path exists
+    int cost = 0;
+};
+
 class Graph
 {
 public:
@@ -39,7 +45,7 @@ public:
     std::set<std::pair<int, int>> neighbors(int vertex);
 
     // Dijkstra
-    std::vector<int> shortestPath(int src, int des);
+    BeelineTo shortestPath(int src, int des);
 
 private:
     int _vertices = 0;
@@ -58,5 +64,8 @@ private:
 
     // throws an error if v isn't a real vertex
     void _checkVertex(int v) const;
+
+    // weight of edge src -> des, or -1 if there is no edge
+    int _weight(int src, int des) const;
 };
 
